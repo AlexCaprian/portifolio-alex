@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Caprian portfólio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="16" fill="%235cc8f2"/%3E%3Cg transform="translate%285 4%29 scale%28.84%29" fill="%230f1a24"%3E%3Cpath d="M27 21C24.5 11 17 6.5 11.5 9.5C16 10 19.5 14 21.5 21.5"/%3E%3Cpath d="M37 21C39.5 11 47 6.5 52.5 9.5C48 10 44.5 14 42.5 21.5"/%3E%3Cpath d="M23 27Q14 24 9 29.5Q15 33.5 24 31Z"/%3E%3Cpath d="M41 27Q50 24 55 29.5Q49 33.5 40 31Z"/%3E%3Cpath d="M22.5 22Q32 17.5 41.5 22L38 43.5Q35.5 49 32 49Q28.5 49 26 43.5Z"/%3E%3Cpath d="M28.5 48L32 57L35.5 48Z"/%3E%3C/g%3E%3Cg fill="%235cc8f2" transform="translate%285 4%29 scale%28.84%29"%3E%3Ccircle cx="28" cy="30.5" r="1.8"/%3E%3Ccircle cx="36" cy="30.5" r="1.8"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark light;
+--bg:light-dark(#f6f8fc,#0a0f1f);--bg2:light-dark(#ffffff,#10172c);--ink:light-dark(#0e1426,#e8edf9);--mut:light-dark(#566079,#9aa6c4);
+--line:light-dark(#dbe1ee,#1f2945);--sky:light-dark(#0468d7,#54c5f8);--go:light-dark(#007d9c,#00add8);--hot:#ff6b5e;--card:light-dark(#ffffff,#121a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html:root.t-light{color-scheme:light}html:root.t-dark{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:10px}
+h3{font-size:22px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.lead{color:var(--mut);font-size:17px;max-width:40em;margin:0 0 36px}
+.cmt{color:var(--sky);font-family:"JetBrains Mono",monospace;font-size:15px;margin-bottom:10px;display:block}
+
+.tg{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .25s,transform .25s}
+.tg:hover{border-color:var(--sky);transform:rotate(-8deg)}
+.tg svg{width:22px;height:22px;overflow:visible}
+.tg .core{fill:currentColor;transition:r .45s cubic-bezier(.5,1.6,.4,1)}
+.tg .moon{transition:cx .45s ease,cy .45s ease}
+.tg .rays{stroke:currentColor;stroke-width:2;stroke-linecap:round;transform-origin:12px 12px;transition:transform .5s cubic-bezier(.5,1.6,.4,1),opacity .3s}
+.dk .tg .core{r:9px}.dk .tg .moon{cx:17px;cy:7px}.dk .tg .rays{transform:rotate(-90deg) scale(.4);opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sky),var(--go));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:none}
+nav b{font-family:"JetBrains Mono",monospace;font-size:17px;margin-right:auto;color:var(--ink)}
+nav b i{color:var(--sky);font-style:normal}
+nav a{color:var(--mut);text-decoration:none;padding:10px 0;position:relative;font-weight:500}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--sky);transform:scaleX(0);transition:transform .3s}
+nav a:hover,nav a.on{color:var(--ink)}nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.hero{min-height:calc(100svh - 58px);display:grid;align-items:center;overflow:hidden}
+#bgc{color:var(--sky);position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
+@media(max-width:880px){.hero .in{grid-template-columns:1fr}}
+.hi{font-family:"JetBrains Mono",monospace;color:var(--go);font-size:16px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:10px 0 18px}
+.typed{font-size:clamp(20px,2.4vw,26px);font-family:"Space Grotesk",sans-serif;font-weight:600;min-height:1.4em}
+.typed span{color:var(--sky)}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--hot);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:var(--mut);font-size:17px;max-width:34em;margin:18px 0 0}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn.p{background:var(--sky);color:#06122a;border:0;box-shadow:0 8px 30px -10px var(--sky)}
+.btn.o{border:1.5px solid var(--line);color:var(--ink);background:var(--bg2)}
+.btn:hover{box-shadow:0 12px 34px -12px var(--sky)}
+
+.term{background:#0c1226;border:1px solid #24305a;border-radius:16px;box-shadow:0 30px 80px -30px #000c;overflow:hidden;color:#cfd8f6;font-family:"JetBrains Mono",monospace;font-size:14px;transform:perspective(900px) rotateY(-6deg) rotateX(3deg);transition:transform .4s,opacity .7s}
+.term:hover{transform:none}
+.bar{display:flex;gap:8px;align-items:center;padding:12px 16px;background:#141c3a;border-bottom:1px solid #24305a}
+.bar i{width:12px;height:12px;border-radius:50%;display:block}
+.bar span{margin-left:10px;color:#8090c0;font-size:13px}
+.tb{padding:18px 18px 22px;min-height:300px;max-height:420px;overflow-y:auto;white-space:pre-wrap;line-height:1.7}
+.ti{background:none;border:0;outline:0;color:#e8edf9;font:inherit;font-size:16px;width:calc(100% - 3ch);caret-color:#ff6b5e;padding:0}
+.term{cursor:text}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(22ch,1fr));column-gap:2ch;margin:2px 0 6px;white-space:nowrap}
+.ls span,.ls b{overflow:hidden;text-overflow:ellipsis}
+.tb .dir{color:#54c5f8;font-weight:600}.tb .y{color:#ffd166}.tb .r{color:#ff8fa3}
+.tb .c{color:#54c5f8}.tb .g{color:#3ecf8e}.tb .m{color:#8090c0}.tb .k{color:#b79bff}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:18px;margin-top:8px}
+.stat{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:700 clamp(36px,4vw,48px)/1 "Space Grotesk",sans-serif;color:var(--sky)}
+.stat span{color:var(--mut)}
+
+.tl{position:relative;padding-left:34px;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;height:var(--end,calc(100% - 12px));width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--sky),var(--go))}
+.it{position:relative;padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.it::before{content:"";box-sizing:border-box;position:absolute;left:-32px;top:27px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--sky)}
+.it .when{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--go)}
+.it h3{margin:6px 0 4px}.it p{margin:4px 0 0;color:var(--mut)}
+.now{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#2fb87b;margin-left:10px}
+.now::before{content:"";width:8px;height:8px;border-radius:50%;background:#3ecf8e;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #3ecf8e88}100%{box-shadow:0 0 0 10px #3ecf8e00}}
+
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mt{display:flex;gap:44px;width:max-content;animation:mq 34s linear infinite;font:600 20px "Space Grotesk",sans-serif;color:var(--mut)}
+.mt span::before{content:"◆";color:var(--sky);margin-right:44px;font-size:12px;vertical-align:3px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.grp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.gc{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.gc h3{font-size:18px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 13px;border-radius:999px;font-size:14px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s,color .2s,transform .2s}
+.chips span:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-2px)}
+
+.proj{display:grid;gap:26px}
+.card{--mx:50%;--my:50%;position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;padding:30px;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.card.vis{transition:transform .25s ease,border-color .25s,opacity .7s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--sky) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:color-mix(in srgb,var(--sky) 50%,var(--line))}.card:hover::before{opacity:1}
+@media(max-width:780px){.card{grid-template-columns:1fr;padding:22px}}
+.num{font:600 14px "JetBrains Mono",monospace;color:var(--hot)}
+.card h3{font-size:28px;margin:6px 0 4px}
+.kind{color:var(--mut);font-size:15px}
+.card p{margin:12px 0}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;align-content:start}
+.card li{padding-left:24px;position:relative;color:var(--mut)}
+.card li::before{content:"›";position:absolute;left:4px;color:var(--sky);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-weight:600}
+.links a{text-decoration:none}.links a:hover{text-decoration:underline}
+.links a::after{content:" ↗"}
+
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer h2{font-size:clamp(36px,5.4vw,64px)}
+.ct{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;align-items:center}
+#copy{font:inherit;font-weight:600;cursor:pointer}
+.small{color:var(--mut);font-size:14px;margin-top:40px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.vis{opacity:1;transform:none}
+.term.rv.vis{transform:perspective(900px) rotateY(-6deg) rotateX(3deg)}.term.rv.vis:hover{transform:none}
+.nojs .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.term.rv.vis{opacity:1;transform:none}#bgc{display:none}}
+
+/* v2: grafite suave, containers preenchidos, quase sem bordas */
+:root{--bg:light-dark(#f2f3f5,#1f2329);--bg2:light-dark(#e9ebef,#1b1f24);--card:light-dark(#ffffff,#282d35);--card2:light-dark(#f6f7f9,#30363f);
+--ink:light-dark(#1f2329,#e9ecf1);--mut:light-dark(#5d6573,#9aa3b2);--line:light-dark(#e1e4e9,#2c323a);--sky:light-dark(#0b75c9,#5cc8f2);--on:light-dark(#ffffff,#0f1a24);--r:10px}
+h2{font-weight:400;letter-spacing:-.01em}h2 b{font-weight:700;color:var(--sky)}
+.cmt{color:var(--mut);font-size:14px}.cmt i{color:var(--sky);font-style:normal;margin:0 4px}
+.hi{color:var(--mut)}
+#prog{background:var(--sky)}
+nav{background:var(--bg);backdrop-filter:none;border-bottom:0}
+nav a::after{bottom:2px;height:1.5px}
+.tg{border:0;border-radius:var(--r);background:var(--card)}
+.tg:hover{transform:none;background:var(--card2)}
+.btn{border-radius:var(--r);box-shadow:none!important;border:0!important}
+.btn.p{background:var(--sky);color:var(--on)}
+.btn.p:hover{filter:brightness(1.08)}
+.btn.o{background:var(--card);color:var(--ink)}
+.btn.o:hover{background:var(--card2)}
+.term{border:0;border-radius:var(--r);background:#171a1f;box-shadow:0 24px 60px -30px #0008}
+.bar{background:#22262d;border-bottom:0}
+.stat,.it,.gc,.card{border:0;border-radius:var(--r);background:var(--card)}
+.stat b{color:var(--sky)}
+.tl::before{width:2px;left:9px;background:var(--card2)}
+.tl .fill{background:var(--sky)}
+.it::before{border-radius:50%;width:14px;height:14px;left:-31px;top:28px;border:3px solid var(--sky);background:var(--bg)}
+.it .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px}
+.it h3{margin:0}
+.it .when{color:var(--mut);font-size:13px}
+.marq{border:0;background:var(--bg2);mask:none}
+.mt span::before{content:"/";font-size:20px;vertical-align:0;color:var(--sky)}
+.card::before{display:none}
+.card.vis{transition:transform .3s ease,background .3s,opacity .7s}
+.card:hover{transform:translateY(-4px);background:var(--card2)}
+.num{color:var(--sky)}
+.chips span{border:0;border-radius:6px;background:var(--card2)}
+.chips span:hover{color:var(--sky)}
+.links a::after{content:" →"}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.tile{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:8px;padding:10px 6px;border-radius:8px;background:var(--card2);text-align:center;font-size:13px;line-height:1.25;transition:background .2s,color .2s,transform .2s}
+.tile i{font:700 14px "JetBrains Mono",monospace;font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--sky)}
+.tile.on{background:var(--sky);color:var(--on)}.tile.on i{background:#ffffff26;color:var(--on)}
+.tile:hover{transform:translateY(-3px)}
+footer{border-top:0;background:var(--bg2)}
+@media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink);padding:4px 0}
+.logo::after{display:none}
+.logo svg{width:36px;height:36px;flex:none;transition:transform .4s cubic-bezier(.5,1.6,.4,1)}
+.logo:hover svg{transform:rotate(-8deg) scale(1.06)}
+.lg-bg{fill:var(--sky)}
+.lg-g{fill:var(--on)}.lg-eye{fill:var(--sky)}
+.logo span{font:700 19px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.logo em{font-style:normal;font-weight:500;color:var(--mut);margin-left:1px}
+@media(max-width:420px){.logo em{display:none}}
+.tile i{width:44px;height:44px;border-radius:10px}
+.tile i svg{width:24px;height:24px;fill:currentColor;transition:transform .3s cubic-bezier(.5,1.6,.4,1)}
+.tile:hover{background:var(--sky);color:var(--on)}.tile:hover i{background:#ffffff26;color:var(--on)}
+.tile:hover i svg{transform:scale(1.12) rotate(-6deg)}
+/* tema escolhido no botão: cores fixas, não dependem do tema do visualizador */
+html:root.t-light{color-scheme:light!important;--bg:#f2f3f5;--bg2:#e9ebef;--ink:#1f2329;--mut:#5d6573;--line:#e1e4e9;--sky:#0b75c9;--go:#007d9c;--card:#ffffff;--card2:#f6f7f9;--on:#ffffff}
+html:root.t-dark{color-scheme:dark!important;--bg:#1f2329;--bg2:#1b1f24;--ink:#e9ecf1;--mut:#9aa3b2;--line:#2c323a;--sky:#5cc8f2;--go:#00add8;--card:#282d35;--card2:#30363f;--on:#0f1a24}
+</style>
+</head>
+<body class="nojs">
+<div id="prog"></div>
+<nav><div class="in"><a class="logo" href="#topo" aria-label="Alex Caprian, início"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" class="lg-bg"/><g transform="translate(5 4) scale(.84)" class="lg-g"><path d="M27 21C24.5 11 17 6.5 11.5 9.5C16 10 19.5 14 21.5 21.5"/><path d="M37 21C39.5 11 47 6.5 52.5 9.5C48 10 44.5 14 42.5 21.5"/><path d="M23 27Q14 24 9 29.5Q15 33.5 24 31Z"/><path d="M41 27Q50 24 55 29.5Q49 33.5 40 31Z"/><path d="M22.5 22Q32 17.5 41.5 22L38 43.5Q35.5 49 32 49Q28.5 49 26 43.5Z"/><path d="M28.5 48L32 57L35.5 48Z"/><circle cx="28" cy="30.5" r="1.8" class="lg-eye"/><circle cx="36" cy="30.5" r="1.8" class="lg-eye"/></g></svg><span>alex<em>caprian</em></span></a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#formacao">Formação</a><a href="#contato">Contato</a><button id="theme" class="tg" type="button" aria-label="Mudar para tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="moon" cx="24" cy="4" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" mask="url(#mm)"/><g class="rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button></div></nav>
+
+<header class="hero band" id="topo">
+  <canvas id="bgc" aria-hidden="true"></canvas>
+  <div class="in">
+    <div>
+      <div class="hi rv">Olá, eu sou</div>
+      <h1 class="rv" style="--d:.08s">Alex Caprian Oliveira Silva</h1>
+      <div class="typed rv" style="--d:.16s" aria-label="Desenvolvedor Full-Stack: Flutter, Go, Kotlin, Node.js, PostgreSQL">Full-Stack com <span id="tw">Flutter</span><i class="caret"></i></div>
+      <p class="sub rv" style="--d:.24s">Crio aplicações Web e Mobile com foco em usabilidade, acessibilidade e segurança. Do banco de dados à tela, em Teresina, PI.</p>
+      <div class="btns rv" style="--d:.32s">
+        <a class="btn p mag" href="#projetos">Ver projetos</a>
+        <a class="btn o mag" href="https://github.com/AlexCaprian">GitHub</a>
+        <a class="btn o mag" href="https://br.linkedin.com/in/alex-caprian">LinkedIn</a>
+      </div>
+    </div>
+    <div class="term rv" style="--d:.2s" aria-label="Terminal animado mostrando a stack">
+      <div class="bar"><i style="background:#ff6b5e"></i><i style="background:#ffd166"></i><i style="background:#3ecf8e"></i><span>alex@dev: ~</span></div>
+      <div class="tb" id="tb"><span class="m">$</span> whoami
+<span class="c">Alex Caprian · Desenvolvedor Full-Stack</span>
+<span class="m">$</span> cat stack.txt
+<span class="k">mobile</span>  Flutter · Kotlin · React Native
+<span class="k">back</span>    Go · Node.js · TypeScript
+<span class="k">dados</span>   PostgreSQL · MariaDB
+<span class="m">$</span> go run ./cmd/api
+<span class="g">✓ servidor ouvindo na porta :8080</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div class="mt" id="mq"></div></div>
+
+<section id="experiencia" class="band"><div class="in">
+  <span class="cmt rv">alex <i>/</i> experiência</span>
+  <h2 class="rv">Onde eu <b>trabalho</b></h2>
+  <p class="lead rv">Desenvolvo aplicações Web e Mobile no dia a dia, com Flutter como tecnologia principal.</p>
+  <div class="stats">
+    <div class="stat rv"><b data-n="3">3</b><span>anos como dev full-stack</span></div>
+    <div class="stat rv" style="--d:.08s"><b data-n="3">3</b><span>projetos em destaque</span></div>
+    <div class="stat rv" style="--d:.16s"><b data-n="3">3</b><span>plataformas: Android, iOS e Web</span></div>
+  </div>
+  <div class="tl" style="margin-top:34px"><div class="fill"></div>
+    <div class="it rv"><div class="row"><h3>Desenvolvedor Full-Stack Júnior</h3><div class="when">jan 2024 — hoje <span class="now">atual</span></div></div><p>Tecnotel Tecnologia em Telecomunicações e Sistemas · Teresina, PI</p><p>Desenvolvimento de aplicações Web e Mobile.</p></div>
+  </div>
+</div></section>
+
+<section id="projetos" class="band" style="padding-top:0"><div class="in">
+  <span class="cmt rv">alex <i>/</i> projetos</span>
+  <h2 class="rv">O que eu <b>construí</b></h2>
+  <p class="lead rv">Sistemas completos, do banco de dados ao app, pensados para uso real.</p>
+  <div class="proj" id="big"></div>
+</div></section>
+
+<section id="stack" class="band" style="padding-top:0"><div class="in">
+  <span class="cmt rv">alex <i>/</i> stack</span>
+  <h2 class="rv">Ferramentas que eu <b>uso</b></h2>
+  <p class="lead rv">Flutter é a principal. O resto completa o caminho até o servidor e o banco.</p>
+  <div class="grp" id="grp"></div>
+</div></section>
+
+<section id="formacao" class="band" style="padding-top:0"><div class="in">
+  <span class="cmt rv">alex <i>/</i> formação</span>
+  <h2 class="rv">Onde eu <b>estudei</b></h2>
+  <div class="tl" style="margin-top:30px"><div class="fill"></div>
+    <div class="it rv"><div class="row"><h3>Bacharelado em Ciência da Computação</h3><div class="when">mar 2023 — dez 2026</div></div><p>UNIFAPI</p></div>
+    <div class="it rv"><div class="row"><h3>Técnico em Desenvolvimento de Sistemas</h3><div class="when">mar 2021 — jul 2022</div></div><p>IFPI, Instituto Federal do Piauí</p></div>
+  </div>
+</div></section>
+
+<footer id="contato" class="band"><div class="in">
+  <span class="cmt rv">alex <i>/</i> contato</span>
+  <h2 class="rv">Vamos construir algo <b>juntos?</b></h2>
+  <div class="ct rv">
+    <button class="btn p mag" id="copy" type="button">alexcapriandev@gmail.com</button>
+    <a class="btn o mag" href="https://br.linkedin.com/in/alex-caprian">LinkedIn</a>
+    <a class="btn o mag" href="https://github.com/AlexCaprian">GitHub</a>
+  </div>
+  <p class="small">Clique no e-mail para copiar.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.remove('nojs');
+
+const groups=[
+  ["Mobile e front-end",["Flutter / Dart","Kotlin + Jetpack Compose","React e React Native","HTML, CSS e JavaScript"]],
+  ["Back-end",["Go","Node.js","TypeScript","APIs REST","JWT"]],
+  ["Dados",["PostgreSQL","MariaDB","SQL"]],
+  ["Segurança e design",["Cibersegurança","Segurança de rede","Web design responsivo","Acessibilidade"]]
+];
+const big=[
+  {t:"Operkit (Baustein)",k:"ERP modular multi-empresa · iOS, Android e Web",
+   d:"Sistema de módulos para empresas. O usuário entra, escolhe a empresa e acessa só os módulos do seu perfil.",
+   f:["Login com JWT e seleção entre várias empresas","Módulos de funcionários, ponto, financeiro e estoque","Perfis admin, funcionário, dev e master","IDs ofuscados nas rotas por segurança"],
+   s:["React Native","Expo Router","TypeScript","NativeWind","Go"],
+   l:[["Front-end","https://github.com/AlexCaprian/baustein"],["API em Go","https://github.com/AlexCaprian/baustein-api"],["Versão portfólio","https://github.com/AlexCaprian/operkit-portifolio"]]},
+  {t:"Mari (BabyBox)",k:"Gestão para pequenos negócios · mobile e desktop",
+   d:"App para lojas controlarem vendas, caixa e relatórios. Funciona com ou sem controle de estoque.",
+   f:["Dashboard com resumo do mês","Vendas, entradas e saídas com filtro por período","Relatório mensal e comparação entre meses","Exportação para Excel/CSV e ajuste de fonte","Certificate pinning e sessão em armazenamento seguro"],
+   s:["Flutter","Provider","Dio","TypeScript","SQL"],
+   l:[["App Flutter","https://github.com/AlexCaprian/front-mari"],["Back-end","https://github.com/AlexCaprian/back-mari"],["Banco","https://github.com/AlexCaprian/db-mari"],["Versão portfólio","https://github.com/AlexCaprian/mari-portifolio"]]},
+  {t:"Meus Widgets",k:"App Android nativo · widgets para a tela inicial",
+   d:"Seis widgets redimensionáveis, cada um com sua própria tela de configuração: cores, fonte, cantos e foto de fundo.",
+   f:["Relógio digital e analógico, calendário, clima, Evangelho do dia e contador de dias","Segundo plano com WorkManager e virada do dia com AlarmManager","Clima pela API Open-Meteo, requisições com OkHttp","Release otimizado com R8"],
+   s:["Kotlin","Jetpack Glance","Jetpack Compose","Material 3","WorkManager"],
+   l:[["Repositório","https://github.com/AlexCaprian/app_widget"]]}
+];
+const tech=["Flutter","Go","Kotlin","Node.js","PostgreSQL","React Native","TypeScript","MariaDB","Jetpack Compose","React"];
+
+const sig={"Flutter / Dart":"Fl","Kotlin + Jetpack Compose":"Kt","React Native + Expo":"Rn","React e React Native":"Re","HTML, CSS e JavaScript":"Js","Go":"Go","Node.js":"No","TypeScript":"Ts","APIs REST":"Api","JWT":"Jw","PostgreSQL":"Pg","MariaDB":"Mb","SQL":"Sql","Cibersegurança":"Sec","Segurança de rede":"Net","Web design responsivo":"Ux","Acessibilidade":"A11"};
+const main=["Flutter / Dart","Go","PostgreSQL"];
+// ícones: Simple Icons (marcas, CC0), Devicon (PostgreSQL preenchido, MIT) e Material Design Icons (genéricos, Apache 2.0)
+const ico={"Flutter / Dart": "M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z", "Kotlin + Jetpack Compose": "M24 24H0V0h24L12 12Z", "React Native + Expo": "M0 20.084c.043.53.23 1.063.718 1.778.58.849 1.576 1.315 2.303.567.49-.505 5.794-9.776 8.35-13.29a.761.761 0 011.248 0c2.556 3.514 7.86 12.785 8.35 13.29.727.748 1.723.282 2.303-.567.57-.835.728-1.42.728-2.046 0-.426-8.26-15.798-9.092-17.078-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z", "React e React Native": "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z", "HTML, CSS e JavaScript": "M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z", "Go": "M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z", "Node.js": "M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z", "TypeScript": "M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z", "APIs REST": "M21.039 0a2.959 2.959 0 00-2.65 4.274l-6.447 6.447a2.96 2.96 0 101.335 1.336l6.447-6.447A2.959 2.959 0 1021.04 0zM10.628 2.745c-.072 0-.143.003-.214.004-.072.002-.143.002-.215.005-.447.018-.893.064-1.335.138l-.03.005-.185.033-.105.02a7.718 7.718 0 00-.289.062l-.032.008a10.69 10.69 0 00-2.55.95l-.155.089c-.063.034-.125.07-.187.105-.046.027-.093.051-.14.079H5.19l-.01.005-.036.02v.002l.111.184 3.15 5.23a4.168 4.168 0 01.38-.202 4.294 4.294 0 011.628-.413c.071-.004.143-.008.214-.008zm.428.01v6.333c.325.034.647.103.96.209l4.66-4.66c-.173-.12-.348-.237-.528-.347l-.026-.015c-.056-.035-.112-.067-.168-.1l-.098-.056-.099-.055a12.735 12.735 0 00-.171-.092l-.027-.014a10.628 10.628 0 00-1.425-.617c-.69-.241-1.403-.41-2.128-.505l-.089-.012-.09-.01a6.56 6.56 0 00-.17-.019l-.049-.004-.204-.017a6.44 6.44 0 00-.255-.015c-.031-.003-.062-.003-.093-.004zM4.782 4.498a9.92 9.92 0 00-1.36 1.062l4.461 4.461.018.018c.049-.04.098-.078.149-.116l-.011-.018zm-1.67 1.36c-.05.05-.098.103-.147.154l-.149.155c-.33.357-.63.73-.902 1.118l-.039.056a10.588 10.588 0 00-.216.326 10.6 10.6 0 00-1.65 5.276l-.006.215-.003.214h6.317c0-.072.007-.143.01-.214.005-.072.006-.144.013-.215.081-.822.399-1.625.952-2.3.045-.055.096-.106.144-.16.048-.052.093-.107.144-.158zm16.255 1.464l-4.663 4.663c.106.312.175.634.21.959h6.332l-.004-.094a11.579 11.579 0 00-.032-.456l-.005-.052a13.044 13.044 0 00-.026-.241v-.009l-.033-.24v-.009a10.618 10.618 0 00-.327-1.493l-.003-.01a15.839 15.839 0 00-.07-.228l-.01-.03a14.111 14.111 0 00-.069-.204l-.02-.055a5.65 5.65 0 00-.153-.405 7.84 7.84 0 00-.093-.227 16.67 16.67 0 00-.063-.144l-.037-.081a13.776 13.776 0 00-.08-.171l-.024-.052-.096-.194-.014-.027a11.2 11.2 0 00-.112-.212l-.004-.008a10.615 10.615 0 00-.604-.98zm-4.43 6.05c0 .071-.006.142-.01.214-.003.072-.005.143-.012.214a4.29 4.29 0 01-.952 2.301c-.045.055-.096.107-.144.16-.048.053-.093.108-.144.159l4.467 4.467c.051-.051.099-.104.148-.155.05-.052.1-.103.148-.155.331-.358.633-.733.905-1.122l.032-.046.098-.144.085-.13.04-.063a10.597 10.597 0 001.647-5.272c.003-.071.004-.143.006-.214.001-.071.004-.143.004-.214zM.01 13.8l.004.093.01.179.005.076.017.206.005.046c.007.076.015.153.024.228l.003.022a9.605 9.605 0 00.033.248c.072.505.182 1.005.327 1.497l.002.006c.022.077.047.154.071.23l.004.014.005.014a15.737 15.737 0 00.153.439l.03.08.059.148a7.702 7.702 0 00.093.228l.062.14.038.084.078.169.027.054a10.677 10.677 0 00.225.441l.025.043 5.408-3.258.02-.012a4.314 4.314 0 01-.395-1.414h-.025zm.505 2.846l-.206.058.002.005zm6.425-1.052l-5.415 3.262c.083.139.17.273.259.406l.008.014.004.005.008.014h.001c.007.012.014.022.022.032l.001.002v.001a10.634 10.634 0 00.298.417l.006.008a9.963 9.963 0 00.29.368l.033.04c.043.052.086.103.13.153l.057.065.112.127.064.069.029.031.083.09.035.035c.049.051.098.103.149.153L7.58 16.42a3.86 3.86 0 01-.285-.321 4.422 4.422 0 01-.356-.505zm6.416 1.111c-.05.04-.1.079-.15.116l.011.018 3.257 5.407c.151-.099.3-.2.446-.307.315-.232.62-.484.914-.756l-4.46-4.46zm-5.457.003l-.015.015-4.46 4.46a8.966 8.966 0 00.195.176c.022.02.043.04.065.058l.152.13a10.622 10.622 0 00.215.174l.023.017.191.148.008.005c.268.2.547.389.834.564l.03.018.164.097.101.057a5.458 5.458 0 00.27.148c.008.004.016.01.025.013.162.085.327.164.493.24l.158-.385 2.243-5.448.009-.02a4.328 4.328 0 01-.701-.467zm4.951.353c-.061.037-.124.07-.187.104a4.318 4.318 0 01-3.271.336c-.069-.02-.135-.047-.203-.071-.067-.024-.136-.044-.202-.072l-2.242 5.444-.088.213-.075.183v.001l.017.007a.137.137 0 00.019.007l.005.003c.052.021.106.04.159.06.067.027.133.053.2.077l.102.04c.702.247 1.43.42 2.168.518l.087.012.09.01.172.019a7.173 7.173 0 00.252.022c.023.001.048.001.071.003l.184.011.112.005a7.06 7.06 0 00.358.007h.05a10.667 10.667 0 001.793-.15l.185-.034.105-.02.109-.023.18-.04.032-.008a10.684 10.684 0 002.55-.95c.052-.028.104-.06.156-.089.063-.034.125-.07.187-.105.043-.024.087-.047.13-.073h.001l.002-.002.002-.001.002-.001.007-.004.042-.025-.11-.183-.11-.184zm3.262 5.414l-.042.025.042-.024zm-.05.029zm-.005.004h-.002z", "JWT": "M10.2 0v6.456L12 8.928l1.8-2.472V0zm3.6 6.456v3.072l2.904-.96L20.52 3.36l-2.928-2.136zm2.904 2.112l-1.8 2.496 2.928.936 6.144-1.992-1.128-3.432zM17.832 12l-2.928.936 1.8 2.496 6.144 1.992 1.128-3.432zm-1.128 3.432l-2.904-.96v3.072l3.792 5.232 2.928-2.136zM13.8 17.544L12 15.072l-1.8 2.472V24h3.6zm-3.6 0v-3.072l-2.904.96L3.48 20.64l2.928 2.136zm-2.904-2.112l1.8-2.496L6.168 12 .024 13.992l1.128 3.432zM6.168 12l2.928-.936-1.8-2.496-6.144-1.992-1.128 3.432zm1.128-3.432l2.904.96V6.456L6.408 1.224 3.48 3.36Z", "PostgreSQL": "M123.258 76.784c-.45-2.918-2.901-4.829-5.752-4.958-1.032-.047-2.08.061-3.109.192-1.243.158-2.471.438-3.711.623-.857.128-1.726.187-2.582.275l-.021-.111c1.598-3.018 3.263-6.003 4.775-9.064 1.159-2.348 2.151-4.781 3.176-7.194 1.696-3.998 3.051-8.12 4.173-12.309 1.075-4.011 1.995-8.066 2.284-12.227.116-1.662.196-3.331.187-4.995-.008-1.327-.151-2.656-.284-3.979-.15-1.516-.608-2.953-1.242-4.336-.836-1.822-2.132-3.317-3.496-4.737-1.092-1.137-2.293-2.173-3.484-3.208-1.698-1.477-3.607-2.656-5.59-3.703a32.18 32.18 0 00-7.09-2.75c-1.493-.381-3.02-.664-4.532-.966-.544-.11-1.089-.337-1.633-.337H85.086c-.37 0-.737.191-1.11.233-2.452.273-4.875.735-7.228 1.464-.88.273-1.684.101-2.52.024-.641-.059-1.271-.231-1.912-.263-2.442-.122-4.887-.301-7.328-.275-2.339.024-4.654.409-6.918 1.052-1.895.538-3.749 1.195-5.447 2.191-.727.426-1.303.346-2.055.129-2.527-.729-5.072-1.414-7.639-1.989-1.6-.358-3.245-.536-4.879-.707a57.214 57.214 0 00-4.718-.294c-1.538-.033-3.087-.032-4.618.104a30.16 30.16 0 00-7.158 1.513 23.813 23.813 0 00-7.086 3.865c-2.167 1.715-3.905 3.809-5.303 6.2-1.473 2.523-2.483 5.224-3.111 8.061-.34 1.537-.555 3.117-.788 4.678-.073.486.732.972-.268 1.456v6.794c1 .452.208.903.266 1.356.139 1.089.262 2.187.446 3.268.291 1.711.636 3.417.988 5.117a324.86 324.86 0 001.546 7.111c.396 1.72.847 3.43 1.319 5.131.721 2.598 1.431 5.201 2.246 7.77.757 2.387 1.624 4.74 2.484 7.093 1.191 3.255 2.617 6.405 4.327 9.424 1.479 2.614 3.169 5.062 5.436 7.076 1.494 1.327 3.157 2.347 5.093 2.857 1.521.4 3.067.448 4.624.129a10.979 10.979 0 004.824-2.311c.163-.134.342-.236.535.01.735.931 1.719 1.552 2.748 2.089 2.777 1.448 5.803 1.882 8.877 2.059.744.043 1.496-.064 2.246-.085 1.461-.04 2.881-.325 4.278-.729.732-.212 1.447-.481 2.192-.732.039.793.089 1.557.112 2.321l.104 4.166c.019.634.044 1.27.103 1.901.151 1.627.299 3.255.493 4.877.135 1.118.275 2.245.538 3.336a38.176 38.176 0 002.158 6.428 13.81 13.81 0 003.9 5.185c2.22 1.836 4.822 2.619 7.632 2.764 1.162.061 2.357.004 3.501-.204a49.01 49.01 0 005.387-1.275c3.591-1.084 6.695-2.956 9.014-5.981 1.32-1.724 2.404-3.589 3.1-5.648.574-1.701 1.115-3.419 1.545-5.16.34-1.372.508-2.787.715-4.188.137-.927.219-1.863.305-2.797.14-1.517.283-3.033.384-4.553.07-1.058.067-2.121.109-3.181.013-.323.065-.644.095-.966.028-.298.178-.401.482-.396 1.071.016 2.144.044 3.212-.004 1.197-.054 2.405-.105 3.583-.303a56.542 56.542 0 004.99-1.067c1.943-.508 3.725-1.418 5.44-2.455 1.998-1.207 3.819-2.623 5.297-4.447 1.285-1.591 1.894-3.43 1.584-5.438zm-3.412.982c-.066.915-.485 1.699-1.093 2.369-2.869 3.163-6.468 5.082-10.585 6.027-1.564.358-3.178.544-4.779.692a32.093 32.093 0 01-4.114.097c-1.006-.038-2.004-.268-3.032-.416-.103.94-.201 1.919-.32 2.896l-.479 3.745c-.145 1.187-.258 2.378-.407 3.564-.146 1.151-.328 2.298-.481 3.449-.143 1.072-.248 2.149-.407 3.219-.245 1.64-.479 3.284-.799 4.911-.384 1.945-.973 3.829-1.934 5.583-1.172 2.141-2.834 3.772-4.949 4.98-2.18 1.246-4.563 1.894-6.979 2.436-1.71.384-3.472.447-5.204.291-3.004-.272-5.568-1.557-7.506-3.886-1.85-2.223-3.102-4.771-3.55-7.655a63.102 63.102 0 01-.491-4.136 108.067 108.067 0 01-.299-4.62 250.203 250.203 0 01-.197-5.871c-.053-2.406-.07-4.812-.104-7.218l-.006-.092c-1.224.734-2.427 1.538-3.703 2.2a12.392 12.392 0 01-4.798 1.353c-1.318.1-2.653.191-3.965.086-2.151-.173-4.3-.51-6.226-1.569-.781-.43-1.596-.953-2.134-1.64-1.29-1.646-.672-3.726 1.273-4.727 1.344-.693 2.811-.982 4.268-1.319a44.368 44.368 0 003.761-1.029c1.222-.4 1.993-1.391 2.754-2.363l1.206-1.551c-.503-.053-.977-.107-1.451-.151-1.439-.136-2.812-.532-4.125-1.114-1.124-.497-1.141-.551-1.965.343-1.376 1.494-2.714 3.023-4.062 4.542-.992 1.117-1.978 2.241-2.965 3.361-.978 1.108-1.894 2.279-2.947 3.31-1.564 1.531-3.449 2.452-5.698 2.348-1.443-.066-2.764-.572-3.952-1.399-2.452-1.708-4.104-4.097-5.608-6.606-1.927-3.215-3.406-6.64-4.672-10.159-.876-2.432-1.756-4.866-2.521-7.333-.831-2.681-1.56-5.396-2.277-8.11a157.373 157.373 0 01-1.482-6.182 216.117 216.117 0 01-1.464-7.079c-.298-1.599-.471-3.221-.712-4.831-.325-2.17-.385-4.36-.267-6.539.105-1.963.387-3.921.667-5.871.388-2.698 1.277-5.244 2.556-7.648.783-1.473 1.755-2.812 2.879-4.056 1.845-2.042 4.078-3.518 6.562-4.626 1.736-.774 3.57-1.24 5.439-1.604 2.774-.54 5.573-.519 8.373-.461 1.224.025 2.443.248 3.666.369 2.633.262 5.214.816 7.762 1.5 1.857.498 3.676 1.143 5.518 1.703.185.056.456.051.607-.048 2.496-1.629 5.224-2.704 8.125-3.319 1.101-.233 2.237-.335 3.363-.407 1.369-.087 2.749-.167 4.115-.088 1.642.094 3.276.336 4.908.56.792.108 1.565.383 2.359.458.38.036.783-.242 1.185-.335 2.049-.473 4.089-1 6.156-1.374 1.539-.278 3.111-.409 4.676-.499 1.745-.1 3.503-.173 5.247-.089a36.66 36.66 0 016.555.923c2.677.623 5.245 1.528 7.686 2.784 1.824.938 3.558 2.026 5.119 3.364 1.023.878 2.07 1.745 2.994 2.723 1.14 1.206 2.303 2.413 3.018 3.958.538 1.165.922 2.371 1.028 3.647.132 1.586.292 3.178.277 4.766-.014 1.519-.221 3.037-.368 4.552-.334 3.454-1.085 6.833-1.997 10.167a116.972 116.972 0 01-2.589 8.17c-.879 2.481-1.893 4.917-2.918 7.343a80.07 80.07 0 01-2.458 5.303c-1.677 3.286-3.421 6.538-5.438 9.633-.348.535-.678 1.083-1.018 1.629.88.594 1.877.803 2.881.911.955.104 1.929.166 2.883.095 1.527-.113 3.049-.331 4.567-.544 1.504-.21 2.978-.638 4.522-.525 1.542.112 2.645 1.284 2.54 2.729zm-22.013-3.353c-.655-.846-1.323-1.682-1.964-2.538-1.006-1.344-1.729-2.845-2.455-4.353-.688-1.429-1.532-2.782-2.257-4.195-1.265-2.465-2.553-4.922-3.718-7.435-1.465-3.157-2.62-6.426-2.984-9.923-.154-1.48-.193-2.958.106-4.424.479-2.341 1.702-4.172 3.758-5.428 1.907-1.165 4.032-1.541 6.209-1.659 1.351-.073 2.708-.013 4.11-.013l-.047-.237c-.872-1.823-1.687-3.677-2.641-5.457-1.346-2.512-3.068-4.777-4.986-6.877-1.421-1.555-2.96-2.998-4.646-4.273-1.658-1.255-3.405-2.376-5.269-3.293-2.223-1.093-4.538-1.938-6.967-2.477-2.334-.518-4.683-.835-7.077-.861-2.042-.022-4.071.07-6.06.531-3.002.695-5.748 1.931-8.137 3.933a21.143 21.143 0 00-3.517 3.77c-1.196 1.643-2.161 3.417-2.986 5.277-1.132 2.552-1.909 5.208-2.44 7.938-.266 1.361-.474 2.734-.686 4.106-.074.48-.08.971-.123 1.521.369-.192.635-.34.907-.472l.885-.397c2.993-1.369 6.094-2.25 9.427-2.149 1.416.043 2.771.323 4.03.943 2.415 1.191 3.828 3.216 4.442 5.779.424 1.769.714 3.573.996 5.372.221 1.405.447 2.825.473 4.242.037 2.071-.068 4.146-.181 6.216a17.386 17.386 0 01-1.08 5.146c-1.12 2.993-2.368 5.937-3.534 8.913-.385.983-.681 2.001-1.045 3.082.562 0 1.018-.004 1.474.002.178.003.36.008.532.049 1.34.316 2.502.923 3.455 1.954 1.271 1.372 1.938 2.973 1.972 4.826.019 1.027-.089 2.057-.084 3.084.021 4.786.057 9.572.097 14.357.007.782.046 1.565.102 2.346.117 1.635.235 3.271.395 4.902.112 1.157.268 2.312.451 3.461.259 1.628 1 3.077 1.841 4.462.724 1.191 1.665 2.203 2.905 2.901 2.107 1.186 4.376 1.285 6.663.848 1.545-.295 3.062-.769 4.562-1.258a10.128 10.128 0 003.937-2.354c1.051-1.019 1.797-2.261 2.3-3.632.976-2.659 1.28-5.459 1.684-8.237.151-1.04.282-2.083.42-3.125.157-1.186.316-2.371.468-3.556.112-.883.214-1.768.322-2.651.154-1.268.317-2.535.464-3.804.113-.981.209-1.966.309-2.949.129-1.256.268-2.512.379-3.77.086-.955.051-1.927.22-2.864.311-1.718 1.123-3.18 2.646-4.125.637-.395 1.356-.655 2.063-.989l-.12-.186zm-57.597-7.052a17.526 17.526 0 01-1.354-5.622c-.128-1.825.089-3.643.276-5.46.182-1.76.333-3.528.386-5.296.088-2.906-.108-5.808-.247-8.712-.084-1.729.117-3.479.271-5.212.139-1.561.312-3.126.607-4.664.495-2.581 1.152-5.125 2.086-7.591.887-2.338 1.906-4.615 3.345-6.665.986-1.406 2.105-2.72 3.18-4.094l-.319-.113c-3.498-1.111-7.053-1.979-10.709-2.358-1.729-.179-3.464-.284-5.198-.387-.532-.032-1.072.04-1.606.091-1.322.126-2.66.176-3.961.424-2.214.421-4.338 1.129-6.305 2.282-1.766 1.035-3.249 2.373-4.491 3.978-1.372 1.772-2.295 3.776-2.958 5.913-.783 2.521-1.156 5.115-1.257 7.733-.088 2.295-.132 4.603.264 6.889.295 1.702.492 3.422.817 5.117.443 2.311.918 4.617 1.467 6.904.785 3.274 1.569 6.553 2.499 9.787.89 3.099 1.894 6.17 2.982 9.204.89 2.476 1.919 4.906 3.003 7.304.706 1.562 1.561 3.065 2.457 4.528.953 1.553 2.037 3.027 3.508 4.154 1.856 1.423 3.293 1.644 5.179.083.808-.669 1.491-1.495 2.194-2.282 1.117-1.25 2.195-2.534 3.307-3.788 1.416-1.598 2.85-3.179 4.273-4.769.301-.336.59-.682.883-1.022l-.484-.425a17.695 17.695 0 01-4.095-5.931zm53.688-47.569a61.488 61.488 0 013.309 4.204c2 2.809 3.598 5.842 4.775 9.087.521 1.43.937 2.874.751 4.439-.129 1.096-.118 2.208-.215 3.31-.081.917-.226 1.829-.345 2.743-.178 1.378-.436 2.752-.513 4.136-.073 1.317.003 2.648.086 3.968.084 1.341.265 2.676.388 4.015.139 1.518.326 3.036.369 4.557.035 1.249-.076 2.506-.185 3.753-.13 1.502-.511 2.956-1.079 4.351-.399.982-.876 1.934-1.327 2.917l.181.192.275.213.277-.496a93.621 93.621 0 006.222-11.493 186.333 186.333 0 003.287-7.766c1.624-4.064 2.909-8.242 3.903-12.503.446-1.913.787-3.855 1.09-5.797.236-1.518.433-3.054.477-4.586.047-1.625-.043-3.263-.193-4.884-.112-1.224-.414-2.456-1.181-3.451-1.233-1.602-2.564-3.134-4.201-4.346-1.378-1.021-2.751-2.068-4.23-2.927-2.345-1.36-4.883-2.266-7.535-2.883-2.588-.603-5.21-.863-7.849-.918-1.556-.033-3.119.134-4.672.28-1.407.132-2.805.357-4.222.543 1.52.855 3.019 1.615 4.433 2.511 2.973 1.883 5.637 4.149 7.924 6.831zM55.299 72.514c.961-3.073 2.27-6.007 3.538-8.959 1.028-2.394 1.59-4.916 1.777-7.506.093-1.277.067-2.57.004-3.851a44.628 44.628 0 00-.392-4.259c-.266-1.801-.569-3.603-.995-5.371-.462-1.913-1.627-3.245-3.623-3.736-1.216-.299-2.424-.287-3.653-.093-3.002.473-5.75 1.579-8.31 3.199-.515.326-.798.589-.709 1.328.188 1.565.229 3.155.222 4.735-.01 2.236-.105 4.472-.19 6.707-.028.728-.133 1.452-.211 2.177-.12 1.11-.351 2.219-.344 3.327.007 1.142.124 2.311.401 3.417.88 3.507 2.744 6.377 5.799 8.402 1.879 1.245 3.958 1.873 6.24 1.992.155-.524.293-1.019.446-1.509zm-3.586-30.087c-.402-.844-.172-1.543.76-1.867.227-.08.461-.165.697-.188.324-.032.654-.008.982-.008 1.182.006 2.319.171 3.295.923.626.482.794 1.122.389 1.779-.575.932-1.452 1.4-2.529 1.49-1.697.141-2.888-.65-3.594-2.129zm47.04-.308c.136-1.124.245-2.251.384-3.375.056-.452-.182-.574-.561-.585-1.192-.033-2.384-.075-3.576-.097-1.344-.024-2.652.192-3.896.703-1.38.568-2.431 1.478-2.86 2.98a9.042 9.042 0 00-.293 3.41 20.11 20.11 0 001.193 5.176c.834 2.221 1.707 4.441 2.75 6.569 1.413 2.881 3.012 5.67 4.513 8.507.401.757.738 1.547 1.156 2.431a13.783 13.783 0 001.351-5.622c.041-1.61-.088-3.227-.182-4.838-.059-.986-.198-1.966-.294-2.95-.134-1.371-.337-2.741-.368-4.115-.031-1.397.068-2.802.188-4.197.113-1.338.334-2.665.495-3.997zm-2.689-1.082c-.443 1.223-1.39 1.913-2.618 2.116-1.145.188-2.148-.235-2.894-1.148-.531-.65-.328-1.42.468-1.859.914-.506 1.919-.634 3.104-.711.322.059.807.108 1.268.24.669.189.916.692.672 1.362zm-35.422 37.66c-.655-.535-1.521-.566-2.144.021-.773.73-1.453 1.565-2.133 2.388-.785.951-1.521 1.94-2.534 2.677-1.474 1.071-3.192 1.515-4.919 1.935-1.373.334-2.752.644-4.129.965l-.017.178c.409.189.805.425 1.231.56 2.1.665 4.236.996 6.455.808 1.602-.136 3.128-.485 4.574-1.171 1.99-.943 3.521-2.437 4.823-4.175.218-.29.317-.719.343-1.093.089-1.321-.582-2.303-1.55-3.093zm51.751.526c-1.69.181-3.382.373-5.077.47-.818.047-1.648-.109-2.474-.176-1.385-.112-2.737-.42-3.908-1.16-.678-.427-1.241-.475-1.961-.233-1.028.346-1.867.872-2.115 1.986-.169.753-.23 1.533-.298 2.304-.013.136.157.386.287.42.793.209 1.59.456 2.401.529.996.09 2.01.061 3.013.011 1.083-.054 2.173-.124 3.24-.304 2.515-.422 4.948-1.11 7.109-2.536.779-.515 1.551-1.041 2.325-1.562l-.064-.11c-.826.123-1.648.273-2.478.361z", "MariaDB": "M23.157 4.412c-.676.284-.79.31-1.673.372-.65.045-.757.057-1.212.209-.75.246-1.395.75-2.02 1.59-.296.398-1.249 1.913-1.249 1.988 0 .057-.65.998-.915 1.32-.574.713-1.08 1.079-2.14 1.59-.77.36-1.224.524-4.102 1.477-1.073.353-2.133.738-2.367.864-.852.449-1.515 1.036-2.203 1.938-1.003 1.32-.972 1.313-3.042.947a12.264 12.264 0 00-.675-.063c-.644-.05-1.023.044-1.332.334L0 17.193l.177.088c.094.05.353.234.561.398.215.17.461.347.55.391.088.044.17.088.183.101.012.013-.089.17-.228.353-.435.581-.593.871-.574 1.048.019.164.032.17.43.17.517-.006.826-.056 1.261-.208.65-.233 2.058-.94 2.784-1.4.776-.5 1.717-.998 1.956-1.042.082-.02.354-.07.594-.114.58-.107 1.464-.095 2.587.05.108.013.373.045.6.064.227.025.43.057.454.076.026.012.474.037.998.056.934.026 1.104.007 1.3-.189.126-.133.385-.631.498-.985.209-.643.417-.921.366-.492-.113.966-.322 1.692-.713 2.411-.259.499-.663 1.092-.934 1.395-.322.347-.315.36.088.315.619-.063 1.471-.397 2.096-.82.827-.562 1.647-1.691 2.19-3.03.107-.27.22-.22.183.083-.013.094-.038.315-.057.498l-.031.328.353-.202c.833-.48 1.414-1.262 2.127-2.884.227-.518.877-2.922 1.073-3.976a9.64 9.64 0 01.271-1.042c.127-.429.196-.555.48-.858.183-.19.625-.555.978-.808.72-.505.953-.75 1.187-1.205.208-.417.284-1.13.132-1.357-.132-.202-.284-.196-.763.006Z", "SQL": "M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M4,9V12C4,14.21 7.58,16 12,16C16.42,16 20,14.21 20,12V9C20,11.21 16.42,13 12,13C7.58,13 4,11.21 4,9M4,14V17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17V14C20,16.21 16.42,18 12,18C7.58,18 4,16.21 4,14Z", "Cibersegurança": "M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.1 14.8,9.5V11C15.4,11 16,11.6 16,12.3V15.8C16,16.4 15.4,17 14.7,17H9.2C8.6,17 8,16.4 8,15.7V12.2C8,11.6 8.6,11 9.2,11V9.5C9.2,8.1 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,9.5V11H13.5V9.5C13.5,8.7 12.8,8.2 12,8.2Z", "Segurança de rede": "M13,19H14A1,1 0 0,1 15,20H22V22H15A1,1 0 0,1 14,23H10A1,1 0 0,1 9,22H2V20H9A1,1 0 0,1 10,19H11V17.34C8.07,16.13 6,13 6,9.67V5.67L12,3L18,5.67V9.67C18,13 15.93,16.13 13,17.34V19M12,5L8,6.69V10H12V5M12,10V16C13.91,15.53 16,13.06 16,11V10H12Z", "Web design responsivo": "M23,11H18A1,1 0 0,0 17,12V21A1,1 0 0,0 18,22H23A1,1 0 0,0 24,21V12A1,1 0 0,0 23,11M23,20H18V13H23V20M20,2H2C0.89,2 0,2.89 0,4V16A2,2 0 0,0 2,18H9V20H7V22H15V20H13V18H15V16H2V4H20V9H22V4C22,2.89 21.1,2 20,2Z", "Acessibilidade": "M21,9H15V22H13V16H11V22H9V9H3V7H21M12,2A2,2 0 0,1 14,4A2,2 0 0,1 12,6C10.89,6 10,5.1 10,4C10,2.89 10.89,2 12,2Z"};
+const vb={"PostgreSQL":"0 0 128 128"};
+const svgI=x=>ico[x]?`<svg viewBox="${vb[x]||'0 0 24 24'}" aria-hidden="true"><path fill-rule="evenodd" d="${ico[x]}"/></svg>`:(sig[x]||x.slice(0,2));
+$('#grp').innerHTML=groups.map(([h,a],i)=>`<div class="gc rv" style="--d:${i*.08}s"><h3>${h}</h3><div class="tiles">${a.map(x=>`<div class="tile${main.includes(x)?' on':''}"><i>${svgI(x)}</i><span>${x}</span></div>`).join('')}</div></div>`).join('');
+$('#big').innerHTML=big.map((p,i)=>`<article class="card rv"><div><div class="num">0${i+1} /</div><h3>${p.t}</h3><div class="kind">${p.k}</div><p>${p.d}</p><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div><div class="links">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#mq').innerHTML=[...tech,...tech].map(x=>`<span>${x}</span>`).join('');
+
+// aparecer ao rolar + contadores
+const count=el=>{const n=+el.dataset.n;if(calm){el.textContent=n;return}let t0;el.textContent=0;const step=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if('IntersectionObserver' in window&&!calm){
+  const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');e.target.querySelectorAll('[data-n]').forEach(count);revealObs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  $$('.rv').forEach(el=>revealObs.observe(el));
+}else{$$('.rv').forEach(el=>el.classList.add('vis'))}
+
+// barra de progresso, menu ativo e linhas do tempo
+const secs=$$('section[id],footer[id]'),links=$$('nav a'),prog=$('#prog');
+const onScroll=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  $$('.tl').forEach(tl=>{const r=tl.getBoundingClientRect(),end=tl.lastElementChild.offsetTop+29,p=calm?1:Math.max(0,Math.min(1,(innerHeight*.75-r.top)/(end+6)));tl.style.setProperty('--end',end+'px');tl.querySelector('.fill').style.height=(p*end)+'px'});
+};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// texto sendo digitado
+const words=["Flutter","Go","Kotlin","Node.js","PostgreSQL","React Native"];
+const tw=$('#tw');
+if(!calm){let w=0,c=words[0].length,del=true;
+  const tick=()=>{
+    if(del){c--;if(c<=0){c=0;del=false;w=(w+1)%words.length}}else c++;
+    tw.textContent=words[w].slice(0,c);
+    let d=del?45:95;
+    if(!del&&c>=words[w].length){del=true;d=1700}
+    else if(!del&&c===0)d=250;
+    setTimeout(tick,d)};
+  setTimeout(tick,2000)}
+
+// terminal digitando linha por linha
+const tb=$('#tb');
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fs={
+  'mobile':['flutter.dart','kotlin.kt','jetpack-compose.kt','react-native.tsx','react.jsx','html-css-js.html'],
+  'backend':['main.go','server.js','typescript.ts','api-rest.http','jwt.key'],
+  'dados':['postgresql.sql','mariadb.sql','scripts.sql'],
+  'seguranca':['ciberseguranca.md','seguranca-de-rede.conf','design-responsivo.css','acessibilidade.md']
+};
+const ext={dart:'c',kt:'k',tsx:'c',jsx:'c',ts:'c',js:'y',go:'c',sql:'y',html:'r',css:'r',http:'g',key:'r',conf:'g',md:'m'};
+const file=f=>`<span class="${ext[f.split('.').pop()]||''}">${f}</span>`;
+const cols=a=>`<div class="ls">${a.join('')}</div>`;
+const run=v=>{
+  const [cmd,arg]=v.split(/\s+/);
+  if(cmd==='ls'){
+    if(!arg)return cols(Object.keys(fs).map(d=>`<b class="dir">${d}/</b>`))+Object.entries(fs).map(([d,a])=>`<b class="dir">${d}/:</b>`+cols(a.map(file))).join('');
+    const d=arg.replace(/\/$/,'');
+    return fs[d]?cols(fs[d].map(file)):`\n<span class="m">ls: não foi possível acessar '${esc(arg)}': arquivo ou diretório inexistente</span>`;
+  }
+  if(cmd==='help')return '\n<span class="m">comandos: ls, ls &lt;pasta&gt;, clear, help</span>';
+  return '\n<span class="m">'+esc(cmd)+': comando não encontrado</span>';
+};
+const prompt=()=>{if($('#ti'))return;
+  tb.insertAdjacentHTML('beforeend',(tb.lastChild?.classList?.contains('ls')?'':'\n')+'<span class="m">$</span> <input id="ti" class="ti" type="text" autocomplete="off" spellcheck="false" aria-label="Digite no terminal">');
+  const ti=$('#ti');
+  ti.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();
+    const v=ti.value.trim();ti.remove();
+    if(v==='clear'){tb.innerHTML='';tb.insertAdjacentHTML('beforeend','<span class="m">$</span> clear');}
+    else{tb.insertAdjacentHTML('beforeend',esc(ti.value));
+      if(v)tb.insertAdjacentHTML('beforeend',run(v))}
+    prompt();$('#ti').focus();tb.scrollTop=tb.scrollHeight});
+};
+tb.closest('.term').addEventListener('click',()=>$('#ti')?.focus());
+if(calm)prompt();
+if(!calm){const lines=tb.innerHTML.split('\n'),P='<span class="m">$</span> ';tb.innerHTML='';let i=0;
+  const next=()=>{
+    if(i>=lines.length){prompt();return}
+    const ln=lines[i],first=i===0;i++;
+    if(ln.startsWith(P)){const cmd=ln.slice(P.length);tb.insertAdjacentHTML('beforeend',(first?'':'\n')+P);const sp=document.createElement('span');tb.appendChild(sp);let k=0;
+      const typ=()=>{sp.textContent=cmd.slice(0,++k);if(k<cmd.length)setTimeout(typ,55+Math.random()*60);else setTimeout(next,380)};typ()}
+    else{tb.insertAdjacentHTML('beforeend','\n'+ln);setTimeout(next,160)}};
+  setTimeout(next,800)}
+
+// cards: brilho que segue o mouse e leve inclinação; botões magnéticos
+if(matchMedia('(pointer:fine)').matches&&!calm){
+  $$('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')})});
+  $$('.mag').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+    b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+}
+
+// fundo: pontos conectados que fogem do mouse
+const cv=$('#bgc');
+if(!calm){const ctx=cv.getContext('2d');let W=0,H=0,pts=[],col='#54c5f8';const mouse={x:-999,y:-999};
+  const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    col=getComputedStyle(cv).color||'#54c5f8';
+    const n=Math.round(Math.min(70,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+  const bgResize=new ResizeObserver(size);bgResize.observe(cv);
+  addEventListener('temachange',()=>{col=getComputedStyle(cv).color||col});
+  const hero=cv.parentElement;
+  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  hero.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+  let onScreen=true;const heroObs=new IntersectionObserver(es=>{onScreen=es[0].isIntersecting});heroObs.observe(cv);
+  const draw=()=>{requestAnimationFrame(draw);if(!onScreen||!W)return;ctx.clearRect(0,0,W,H);ctx.fillStyle=col;ctx.strokeStyle=col;
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,dm=Math.hypot(dx,dy);if(dm<120&&dm>0){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
+      ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,7);ctx.fill()}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){ctx.globalAlpha=(1-d/130)*.35;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}};
+  draw()}
+
+// tema claro/escuro com transição circular
+// A escolha fica numa classe própria (t-light / t-dark), que vence o tema do visualizador.
+const root=document.documentElement,tbtn=$('#theme');
+let mode=null;
+try{mode=localStorage.getItem('tema')}catch{}
+const isDark=()=>mode?mode==='dark':(root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+const paint=()=>{const d=isDark();root.classList.toggle('t-dark',mode==='dark');root.classList.toggle('t-light',mode==='light');root.classList.toggle('dk',d);tbtn.setAttribute('aria-label',d?'Mudar para tema claro':'Mudar para tema escuro');dispatchEvent(new Event('temachange'))};
+paint();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+const themeObs=new MutationObserver(paint);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+tbtn.addEventListener('click',()=>{
+  const target=isDark()?'light':'dark';
+  const apply=()=>{if(mode===target&&root.classList.contains('t-'+target))return;mode=target;paint();try{localStorage.setItem('tema',mode)}catch{}};
+  setTimeout(apply,300); // garante a troca mesmo se a animação não rodar
+  if(!document.startViewTransition||calm){apply();return}
+  const b=tbtn.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  try{document.startViewTransition(apply).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch{apply()}
+});
+
+// copiar e-mail
+const cp=$('#copy'),mail='alexcapriandev@gmail.com';
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);cp.textContent='Copiado ✓'}catch{cp.textContent=mail}setTimeout(()=>{cp.textContent=mail},1800)});
+}
+</script>
+</body>
+</html>
