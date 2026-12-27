@@ -171,16 +171,16 @@ nav a::after{bottom:2px;height:1.5px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
 .tile{aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:8px;padding:10px 6px;border-radius:8px;background:var(--card2);text-align:center;font-size:13px;line-height:1.25;transition:background .2s,color .2s,transform .2s}
 .tile i{font:700 14px "JetBrains Mono",monospace;font-style:normal;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;background:var(--card);color:var(--sky)}
-.tile.on{background:var(--sky);color:var(--on)}.tile.on i{background:#ffffff26;color:var(--on)}
 .tile:hover{transform:translateY(-3px)}
 footer{border-top:0;background:var(--bg2)}
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
 .logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--ink);padding:4px 0}
 .logo::after{display:none}
-.logo svg{width:36px;height:36px;flex:none;transition:transform .4s cubic-bezier(.5,1.6,.4,1)}
-.logo:hover svg{transform:rotate(-8deg) scale(1.06)}
-.lg-bg{fill:var(--sky)}
-.lg-g{fill:none;stroke:var(--on);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.logo svg{width:52px;height:32px;flex:none;transition:transform .4s cubic-bezier(.5,1.6,.4,1)}
+.logo:hover svg{transform:translateY(-2px) scale(1.05)}
+.la1{stop-color:var(--la1)}.la2{stop-color:var(--la2)}.lb1{stop-color:var(--lb1)}.lb2{stop-color:var(--lb2)}.lc1{stop-color:var(--lc1)}.lc2{stop-color:var(--lc2)}
+:root{--la1:light-dark(#2a9fd6,#3fb6e6);--la2:light-dark(#0b5f8c,#0f6a9c);--lb1:light-dark(#3a6a8a,#ffffff);--lb2:light-dark(#16324a,#9fd6ee);--lc1:light-dark(#0b75c9,#1f86bd);--lc2:light-dark(#5cc8f2,#b6e8f8)}
+html:root.t-light{--la1:#2a9fd6;--la2:#0b5f8c;--lb1:#3a6a8a;--lb2:#16324a;--lc1:#0b75c9;--lc2:#5cc8f2}html:root.t-dark{--la1:#3fb6e6;--la2:#0f6a9c;--lb1:#ffffff;--lb2:#9fd6ee;--lc1:#1f86bd;--lc2:#b6e8f8}
 .logo span{font:700 19px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
 .logo em{font-style:normal;font-weight:500;color:var(--mut);margin-left:1px}
 @media(max-width:420px){.logo em{display:none}}
@@ -195,7 +195,7 @@ html:root.t-dark{color-scheme:dark!important;--bg:#1f2329;--bg2:#1b1f24;--ink:#e
 </head>
 <body class="nojs">
 <div id="prog"></div>
-<nav><div class="in"><a class="logo" href="#topo" aria-label="Alex Caprian, início"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" class="lg-bg"/><path class="lg-g" d="M10 46 21 18l11 28M14.5 35h19.5M52.8 24.2A11 11 0 1 0 52.8 39.8"/></svg><span>alex<em>caprian</em></span></a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#formacao">Formação</a><a href="#contato">Contato</a><button id="theme" class="tg" type="button" aria-label="Mudar para tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="moon" cx="24" cy="4" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" mask="url(#mm)"/><g class="rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button></div></nav>
+<nav><div class="in"><a class="logo" href="#topo" aria-label="Alex Caprian, início"><svg viewBox="30 100 740 460" aria-hidden="true"><defs><linearGradient id="lgA" gradientUnits="userSpaceOnUse" x1="60" y1="540" x2="290" y2="130"><stop offset="0" class="la1"/><stop offset="1" class="la2"/></linearGradient><linearGradient id="lgB" gradientUnits="userSpaceOnUse" x1="260" y1="120" x2="740" y2="540"><stop offset="0" class="lb1"/><stop offset="1" class="lb2"/></linearGradient><linearGradient id="lgC" gradientUnits="userSpaceOnUse" x1="410" y1="260" x2="750" y2="140"><stop offset="0" class="lc1"/><stop offset="1" class="lc2"/></linearGradient></defs><path fill="url(#lgA)" d="M45 540 L245 122 L292 214 L195 415 L325 355 L352 430 L140 540 Z"/><path fill="url(#lgC)" d="M405 205 C440 150 500 120 585 120 L752 120 L716 200 L585 200 C530 200 485 230 456 292 Z"/><path fill="url(#lgB)" d="M245 120 L330 120 L452 372 C477 430 515 460 585 460 L716 460 L752 540 L565 540 C470 540 420 505 385 432 Z"/></svg><span>alex<em>caprian</em></span></a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#formacao">Formação</a><a href="#contato">Contato</a><button id="theme" class="tg" type="button" aria-label="Mudar para tema claro"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mm"><rect width="24" height="24" fill="#fff"/><circle class="moon" cx="24" cy="4" r="8" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" mask="url(#mm)"/><g class="rays"><path d="M12 1.5v2.5M12 20v2.5M1.5 12h2.5M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button></div></nav>
 
 <header class="hero band" id="topo">
   <canvas id="bgc" aria-hidden="true"></canvas>
