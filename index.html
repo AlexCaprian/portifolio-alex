@@ -50,6 +50,8 @@ nav a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid va
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
 @media(max-width:880px){.hero .in{grid-template-columns:1fr}}
 .hi{font-family:"JetBrains Mono",monospace;color:var(--go);font-size:16px}
+.hero .me{display:block;width:120px;height:120px;border-radius:50%;background:var(--sky);object-fit:cover;object-position:center top;margin-bottom:22px}
+@media(max-width:560px){.hero .me{width:96px;height:96px}}
 .hero h1{font-size:clamp(40px,6vw,68px);margin:10px 0 18px}
 .typed{font-size:clamp(20px,2.4vw,26px);font-family:"Space Grotesk",sans-serif;font-weight:600;min-height:1.4em}
 .typed span{color:var(--sky)}
@@ -199,6 +201,7 @@ html:root.t-dark{color-scheme:dark!important;--bg:#1f2329;--bg2:#1b1f24;--ink:#e
   <canvas id="bgc" aria-hidden="true"></canvas>
   <div class="in">
     <div>
+      <img class="me rv" src="alex.webp" width="120" height="120" alt="Foto de Alex Caprian sorrindo, de camisa polo vermelha" fetchpriority="high">
       <div class="hi rv">Olá, eu sou</div>
       <h1 class="rv" style="--d:.08s">Alex Caprian Oliveira Silva</h1>
       <div class="typed rv" style="--d:.16s" aria-label="Desenvolvedor Full-Stack: Flutter, Go, Kotlin, Node.js, PostgreSQL">Full-Stack com <span id="tw">Flutter</span><i class="caret"></i></div>
