@@ -286,19 +286,19 @@ const groups=[
 const big=[
   {t:"Operkit",k:"ERP modular multi-empresa · iOS, Android e Web",
    d:"Sistema de módulos para empresas. O usuário entra, escolhe a empresa e acessa só os módulos do seu perfil.",
-   f:["Login com JWT e seleção entre várias empresas","Módulos de funcionários, ponto, financeiro e estoque","Perfis admin, funcionário, dev e master","IDs ofuscados nas rotas por segurança"],
+   f:["Acesso por perfil, com várias empresas na mesma conta","Módulos de funcionários, controle de ponto, financeiro e estoque","Funciona no celular (iOS e Android) e na web"],
    s:["React Native","Expo Router","TypeScript","NativeWind","Go"],
-   l:[["Front-end","https://github.com/AlexCaprian/baustein"],["API em Go","https://github.com/AlexCaprian/baustein-api"],["Versão portfólio","https://github.com/AlexCaprian/operkit-portifolio"]]},
+   l:[]},
   {t:"Mari (BabyBox)",k:"Gestão para pequenos negócios · mobile e desktop",
    d:"App para lojas controlarem vendas, caixa e relatórios. Funciona com ou sem controle de estoque.",
-   f:["Dashboard com resumo do mês","Vendas, entradas e saídas com filtro por período","Relatório mensal e comparação entre meses","Exportação para Excel/CSV e ajuste de fonte","Certificate pinning e sessão em armazenamento seguro"],
+   f:["Dashboard com resumo do mês","Vendas, entradas e saídas com filtro por período","Relatório mensal e comparação entre meses","Exportação para Excel/CSV e ajuste de fonte","Foco em segurança no acesso aos dados"],
    s:["Flutter","Provider","Dio","TypeScript","SQL"],
-   l:[["App Flutter","https://github.com/AlexCaprian/front-mari"],["Back-end","https://github.com/AlexCaprian/back-mari"],["Banco","https://github.com/AlexCaprian/db-mari"],["Versão portfólio","https://github.com/AlexCaprian/mari-portifolio"]]},
+   l:[]},
   {t:"Price",k:"Comparador de preços de supermercados · TCC em grupo",
    d:"App que compara o total da lista de compras em vários supermercados próximos. Projeto de TCC em grupo, em que participei do desenvolvimento do sistema.",
-   f:["App Flutter com busca de produtos, lista de compras e comparação entre mercados","Distância real até os mercados pelo GPS do celular","Microsserviços em Go: produtos, autenticação com JWT e usuários","Bot em Python que coleta preços nos sites dos mercados, com ajuda de IA","Docker, gateway Nginx com 3 réplicas balanceadas e fila com RabbitMQ"],
+   f:["Busca de produtos, lista de compras e comparação entre mercados","Distância até os mercados pelo GPS do celular","Coleta automática de preços nos sites dos mercados","Login seguro e listas salvas na conta"],
    s:["Flutter","Go","PostgreSQL","Python","Docker","RabbitMQ"],
-   l:[["Repositório","https://github.com/Five-in-One/price-geral"]]}
+   l:[]}
 ];
 const tech=["Flutter","Go","Kotlin","Node.js","PostgreSQL","React Native","TypeScript","MariaDB","Jetpack Compose","React"];
 
@@ -309,7 +309,7 @@ const ico={"Flutter / Dart": "M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11
 const vb={"PostgreSQL":"0 0 128 128"};
 const svgI=x=>ico[x]?`<svg viewBox="${vb[x]||'0 0 24 24'}" aria-hidden="true"><path fill-rule="evenodd" d="${ico[x]}"/></svg>`:(sig[x]||x.slice(0,2));
 $('#grp').innerHTML=groups.map(([h,a],i)=>`<div class="gc rv" style="--d:${i*.08}s"><h3>${h}</h3><div class="tiles">${a.map(x=>`<div class="tile${main.includes(x)?' on':''}"><i>${svgI(x)}</i><span>${x}</span></div>`).join('')}</div></div>`).join('');
-$('#big').innerHTML=big.map((p,i)=>`<article class="card rv"><div><div class="num">0${i+1} /</div><h3>${p.t}</h3><div class="kind">${p.k}</div><p>${p.d}</p><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div><div class="links">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+$('#big').innerHTML=big.map((p,i)=>`<article class="card rv"><div><div class="num">0${i+1} /</div><h3>${p.t}</h3><div class="kind">${p.k}</div><p>${p.d}</p><div class="chips">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>${p.l.length?`<div class="links">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div>`:''}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 $('#mq').innerHTML=[...tech,...tech].map(x=>`<span>${x}</span>`).join('');
 
 // aparecer ao rolar + contadores
